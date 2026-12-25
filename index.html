@@ -1,115 +1,282 @@
-<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Qasar Punjab Restaurant</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0c1a14; color: #f4f5f0; }
-        header { background: #06291e; color: #facc15; padding: 2.5rem 1rem; text-align: center; border-bottom: 4px solid #facc15; }
-        header h1 { font-size: 2.75rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
-        header p { font-size: 1.1rem; color: #ddd; }
-        
-        .search-container { max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
-        #searchInput { width: 100%; padding: 1.2rem 1.5rem; font-size: 1.1rem; border: 2px solid #555; border-radius: 50px; outline: none; background: #fff; color: #333; transition: border-color 0.3s; }
-        #searchInput:focus { border-color: #facc15; }
-
-        .menu-container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
-        .dish-card { background: #152720; border: 1px solid #2d453b; border-radius: 12px; margin-bottom: 1.2rem; overflow: hidden; display: flex; align-items: center; padding: 1.2rem; gap: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s; }
-        .dish-card:hover { transform: translateY(-2px); }
-        .dish-image { width: 110px; height: 110px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background-color: #0c1a14; }
-        .dish-info { flex-grow: 1; }
-        .dish-name { font-size: 1.35rem; font-weight: bold; margin-bottom: 0.5rem; color: #fff; }
-        .dish-price { font-size: 1.2rem; color: #facc15; font-weight: bold; }
-
-        footer { background: #06291e; color: #fff; text-align: center; padding: 3rem 1rem; margin-top: 4rem; border-top: 4px solid #facc15; }
-        .contact-info { margin-bottom: 2rem; font-size: 1.2rem; line-height: 1.8; color: #facc15; }
-        .contact-info a { color: #facc15; text-decoration: none; font-weight: bold; }
-        .owners { font-size: 1.1rem; color: #ccc; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.5rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
-        .owners strong { color: #fff; }
-
-        @media (max-width: 600px) {
-            .dish-card { flex-direction: column; text-align: center; }
-            .dish-image { width: 100%; height: 180px; }
-            header h1 { font-size: 2rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qasar Punjab Restaurant - Dubai</title>
+<style>
+  :root {
+    --primary: #0B6623;
+    --secondary: #FFD700;
+  }
+  body { font-family: Arial, sans-serif; margin: 0; background-color: #f9f9f9; }
+  .delivery-bar {
+    background-color: var(--secondary);
+    color: #333;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  header {
+    background-color: var(--primary);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .flags {
+    font-size: 1.5rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .search-container {
+    padding: 20px;
+    background: white;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+  }
+  #searchBox {
+    padding: 12px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+    overflow-x: auto;
+    border-bottom: 2px solid var(--secondary);
+  }
+  .nav button {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    color: #333;
+  }
+  .nav button:hover, .nav button.active {
+    color: var(--primary);
+  }
+  .menu-section {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+  }
+  .card {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+  }
+  .card p {
+    margin: 0;
+    font-weight: bold;
+    color: var(--primary);
+  }
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>Qasar Punjab Restaurant</h1>
-        <p>Authentic Desi Flavors & Traditions</p>
-    </header>
+<div class="delivery-bar">
+  24/7 HOME DELIVERY AVAILABLE | Manager Order: +92 300 0000000
+</div>
 
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search dishes (e.g., Karahi, Paratha)..." onkeyup="filterMenu()">
+<header>
+  <div class="logo-box">
+    <span class="flags">🇦🇪 🇵🇰</span>
+    <h1>Qasar Punjab Restaurant</h1>
+  </div>
+  <div>Dubai</div>
+</header>
+
+<div class="search-container">
+  <input type="text" id="searchBox" placeholder="Search menu items..." onkeyup="searchFunction()">
+</div>
+
+<div class="nav" id="categoryNav">
+  <button onclick="filterSelection('all')" class="active">All</button>
+  <button onclick="filterSelection('owners')">Owners</button>
+  <button onclick="filterSelection('breakfast')">Breakfast</button>
+  <button onclick="filterSelection('lunch')">Lunch</button>
+  <button onclick="filterSelection('dinner')">Dinner</button>
+  <button onclick="filterSelection('juices')">Juices</button>
+  <button onclick="filterSelection('tea')">Tea</button>
+</div>
+
+<div class="menu-section">
+  <!-- OWNERS -->
+  <div id="owners-section">
+    <h2 class="section-title">Owners</h2>
+    <div class="grid">
+      <div class="card" data-category="owners">
+        <h3>Asif</h3>
+        <p>Founder</p>
+      </div>
+      <div class="card" data-category="owners">
+        <h3>Ali</h3>
+        <p>Founder</p>
+      </div>
+      <div class="card" data-category="owners">
+        <h3>Habibullah</h3>
+        <p>Founder</p>
+      </div>
     </div>
+  </div>
 
-    <main class="menu-container" id="menu">
-        <div class="dish-card">
-            <img src="placeholder.jpg" alt="Sada Paratha" class="dish-image">
-            <div class="dish-info">
-                <div class="dish-name">Sada Paratha</div>
-                <div class="dish-price">Price: 2 DHS</div>
-            </div>
-        </div>
-        <div class="dish-card">
-            <img src="placeholder.jpg" alt="Wheat Paratha" class="dish-image">
-            <div class="dish-info">
-                <div class="dish-name">Wheat Paratha</div>
-                <div class="dish-price">Price: 3 DHS</div>
-            </div>
-        </div>
-        <div class="dish-card">
-            <img src="placeholder.jpg" alt="Aloo Paratha" class="dish-image">
-            <div class="dish-info">
-                <div class="dish-name">Aloo Paratha</div>
-                <div class="dish-price">Price: 4 DHS</div>
-            </div>
-        </div>
-        <div class="dish-card">
-            <img src="placeholder.jpg" alt="Gobi Paratha" class="dish-image">
-            <div class="dish-info">
-                <div class="dish-name">Gobi Paratha</div>
-                <div class="dish-price">Price: 5 DHS</div>
-            </div>
-        </div>
-        <div class="dish-card">
-            <img src="placeholder.jpg" alt="Chicken Karahi" class="dish-image">
-            <div class="dish-info">
-                <div class="dish-name">Chicken Karahi</div>
-                <div class="dish-price">Price: 35 DHS</div>
-            </div>
-        </div>
-    </main>
+  <!-- BREAKFAST -->
+  <div id="breakfast-section">
+    <h2 class="section-title">Breakfast</h2>
+    <div class="grid">
+      <div class="card" data-category="breakfast">
+        <img src="https://images.unsplash.com/photo-1626777552726-4a6b533fdc39?w=300" alt="Halwa Puri">
+        <h3>Special Halwa Puri</h3>
+        <p>AED 15</p>
+      </div>
+      <div class="card" data-category="breakfast">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=300" alt="Omelette">
+        <h3>Desi Omelette</h3>
+        <p>AED 10</p>
+      </div>
+    </div>
+  </div>
 
-    <footer>
-        <div class="contact-info">
-            Phone: <a href="tel:+971585263633">+971 58 526 3633</a><br>
-            WhatsApp: <a href="https://wa.me/971554895562">+971 55 489 5562</a>
-        </div>
-        <div class="owners">
-            <strong>Owners:</strong><br>
-            1. Asif (Asee) — Main Owner<br>
-            2. Ali | 3. Sidra | 4. Habibulah
-        </div>
-    </footer>
+  <!-- LUNCH -->
+  <div id="lunch-section">
+    <h2 class="section-title">Lunch</h2>
+    <div class="grid">
+      <div class="card" data-category="lunch">
+        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300" alt="Biryani">
+        <h3>Chicken Biryani</h3>
+        <p>AED 25</p>
+      </div>
+      <div class="card" data-category="lunch">
+        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=300" alt="Karahi">
+        <h3>Mutton Karahi</h3>
+        <p>AED 45</p>
+      </div>
+    </div>
+  </div>
 
-    <script>
-        function filterMenu() {
-            let input = document.getElementById('searchInput').value.toLowerCase();
-            let cards = document.getElementsByClassName('dish-card');
-            for (let i = 0; i < cards.length; i++) {
-                let name = cards[i].getElementsByClassName('dish-name')[0].innerText.toLowerCase();
-                if (name.includes(input)) {
-                    cards[i].style.display = "";
-                } else {
-                    cards[i].style.display = "none";
-                }
-            }
-        }
-    </script>
+  <!-- DINNER -->
+  <div id="dinner-section">
+    <h2 class="section-title">Dinner</h2>
+    <div class="grid">
+      <div class="card" data-category="dinner">
+        <img src="https://images.unsplash.com/photo-1599488588647-5e608a0d7a68?w=300" alt="BBQ Platter">
+        <h3>Mix BBQ Platter</h3>
+        <p>AED 50</p>
+      </div>
+      <div class="card" data-category="dinner">
+        <img src="https://images.unsplash.com/photo-1631515208330-6b6fce7c9927?w=300" alt="Seekh Kabab">
+        <h3>Seekh Kabab</h3>
+        <p>AED 20</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUICES -->
+  <div id="juices-section">
+    <h2 class="section-title">Juices</h2>
+    <div class="grid">
+      <div class="card" data-category="juices">
+        <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=300" alt="Fresh Juice">
+        <h3>Fresh Orange Juice</h3>
+        <p>AED 12</p>
+      </div>
+      <div class="card" data-category="juices">
+        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=300" alt="Mango Shake">
+        <h3>Mango Shake</h3>
+        <p>AED 14</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEA -->
+  <div id="tea-section">
+    <h2 class="section-title">Tea</h2>
+    <div class="grid">
+      <div class="card" data-category="tea">
+        <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=300" alt="Doodh Patti">
+        <h3>Special Doodh Patti</h3>
+        <p>AED 5</p>
+      </div>
+      <div class="card" data-category="tea">
+        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300" alt="Green Tea">
+        <h3>Kashmiri Chai</h3>
+        <p>AED 8</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function filterSelection(c) {
+  var cards = document.getElementsByClassName("card");
+  if (c == "all") c = "";
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].parentElement.parentElement.style.display = "block";
+    if (cards[i].getAttribute("data-category").indexOf(c) > -1) {
+      cards[i].style.display = "block";
+    } else {
+      cards[i].style.display = "none";
+    }
+  }
+}
+
+function searchFunction() {
+  var input, filter, cards, h3, i, txtValue;
+  input = document.getElementById('searchBox');
+  filter = input.value.toUpperCase();
+  cards = document.getElementsByClassName("card");
+  for (i = 0; i < cards.length; i++) {
+    h3 = cards[i].getElementsByTagName("h3")[0];
+    txtValue = h3.textContent || h3.innerText;
+    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+      cards[i].style.display = "";
+    } else {
+      cards[i].style.display = "none";
+    }
+  }
+}
+</script>
+
 </body>
 </html>
