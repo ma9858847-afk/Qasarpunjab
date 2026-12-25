@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qasar Punjab Restaurant</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0c1a14; color: #f4f5f0; }
+        header { background: #06291e; color: #facc15; padding: 2.5rem 1rem; text-align: center; border-bottom: 4px solid #facc15; }
+        header h1 { font-size: 2.75rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        header p { font-size: 1.1rem; color: #ddd; }
+        
+        .search-container { max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        #searchInput { width: 100%; padding: 1.2rem 1.5rem; font-size: 1.1rem; border: 2px solid #555; border-radius: 50px; outline: none; background: #fff; color: #333; transition: border-color 0.3s; }
+        #searchInput:focus { border-color: #facc15; }
+
+        .menu-container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+        .dish-card { background: #152720; border: 1px solid #2d453b; border-radius: 12px; margin-bottom: 1.2rem; overflow: hidden; display: flex; align-items: center; padding: 1.2rem; gap: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s; }
+        .dish-card:hover { transform: translateY(-2px); }
+        .dish-image { width: 110px; height: 110px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background-color: #0c1a14; }
+        .dish-info { flex-grow: 1; }
+        .dish-name { font-size: 1.35rem; font-weight: bold; margin-bottom: 0.5rem; color: #fff; }
+        .dish-price { font-size: 1.2rem; color: #facc15; font-weight: bold; }
+
+        footer { background: #06291e; color: #fff; text-align: center; padding: 3rem 1rem; margin-top: 4rem; border-top: 4px solid #facc15; }
+        .contact-info { margin-bottom: 2rem; font-size: 1.2rem; line-height: 1.8; color: #facc15; }
+        .contact-info a { color: #facc15; text-decoration: none; font-weight: bold; }
+        .owners { font-size: 1.1rem; color: #ccc; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.5rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+        .owners strong { color: #fff; }
+
+        @media (max-width: 600px) {
+            .dish-card { flex-direction: column; text-align: center; }
+            .dish-image { width: 100%; height: 180px; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Qasar Punjab Restaurant</h1>
+        <p>Authentic Desi Flavors & Traditions</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search dishes (e.g., Karahi, Paratha)..." onkeyup="filterMenu()">
+    </div>
+
+    <main class="menu-container" id="menu">
+        <div class="dish-card">
+            <img src="placeholder.jpg" alt="Sada Paratha" class="dish-image">
+            <div class="dish-info">
+                <div class="dish-name">Sada Paratha</div>
+                <div class="dish-price">Price: 2 DHS</div>
+            </div>
+        </div>
+        <div class="dish-card">
+            <img src="placeholder.jpg" alt="Wheat Paratha" class="dish-image">
+            <div class="dish-info">
+                <div class="dish-name">Wheat Paratha</div>
+                <div class="dish-price">Price: 3 DHS</div>
+            </div>
+        </div>
+        <div class="dish-card">
+            <img src="placeholder.jpg" alt="Aloo Paratha" class="dish-image">
+            <div class="dish-info">
+                <div class="dish-name">Aloo Paratha</div>
+                <div class="dish-price">Price: 4 DHS</div>
+            </div>
+        </div>
+        <div class="dish-card">
+            <img src="placeholder.jpg" alt="Gobi Paratha" class="dish-image">
+            <div class="dish-info">
+                <div class="dish-name">Gobi Paratha</div>
+                <div class="dish-price">Price: 5 DHS</div>
+            </div>
+        </div>
+        <div class="dish-card">
+            <img src="placeholder.jpg" alt="Chicken Karahi" class="dish-image">
+            <div class="dish-info">
+                <div class="dish-name">Chicken Karahi</div>
+                <div class="dish-price">Price: 35 DHS</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="contact-info">
+            Phone: <a href="tel:+971585263633">+971 58 526 3633</a><br>
+            WhatsApp: <a href="https://wa.me/971554895562">+971 55 489 5562</a>
+        </div>
+        <div class="owners">
+            <strong>Owners:</strong><br>
+            1. Asif (Asee) — Main Owner<br>
+            2. Ali | 3. Sidra | 4. Habibulah
+        </div>
+    </footer>
+
+    <script>
+        function filterMenu() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('dish-card');
+            for (let i = 0; i < cards.length; i++) {
+                let name = cards[i].getElementsByClassName('dish-name')[0].innerText.toLowerCase();
+                if (name.includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
